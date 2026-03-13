@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KDP Plumbing LLC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ice: #EAF6FB;
+            --sky: #C8EBF5;
+            --aqua: #4BBFDA;
+            --deep: #0F7EA0;
+            --navy: #0B3D52;
+            --foam: #F4FDFF;
+            --white: #FFFFFF;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--foam);
+            color: var(--navy);
+            overflow-x: hidden;
+        }
+
+        /* ── BUBBLES ── */
+        .bubbles-bg {
+            position: fixed; inset: 0;
+            pointer-events: none; z-index: 0; overflow: hidden;
+        }
+        .bubble {
+            position: absolute; border-radius: 50%;
+            background: radial-gradient(circle at 30% 35%, rgba(255,255,255,0.6), rgba(75,191,218,0.15));
+            border: 1px solid rgba(75,191,218,0.25);
+            animation: floatUp linear infinite;
+        }
+        .bubble:nth-child(1)  { width:60px;  height:60px;  left:8%;   animation-duration:14s; animation-delay:0s; }
+        .bubble:nth-child(2)  { width:30px;  height:30px;  left:18%;  animation-duration:10s; animation-delay:2s; }
+        .bubble:nth-child(3)  { width:90px;  height:90px;  left:30%;  animation-duration:18s; animation-delay:1s; }
+        .bubble:nth-child(4)  { width:20px;  height:20px;  left:50%;  animation-duration:9s;  animation-delay:4s; }
+        .bubble:nth-child(5)  { width:50px;  height:50px;  left:65%;  animation-duration:13s; animation-delay:0.5s; }
+        .bubble:nth-child(6)  { width:75px;  height:75px;  left:78%;  animation-duration:16s; animation-delay:3s; }
+        .bubble:nth-child(7)  { width:35px;  height:35px;  left:88%;  animation-duration:11s; animation-delay:1.5s; }
+        .bubble:nth-child(8)  { width:110px; height:110px; left:42%;  animation-duration:22s; animation-delay:6s; }
+        @keyframes floatUp {
+            0%   { transform: translateY(110vh) scale(0.8); opacity:0; }
+            10%  { opacity: 1; }
+            90%  { opacity: 0.6; }
+            100% { transform: translateY(-15vh) scale(1.1); opacity:0; }
+        }
+
+        /* ── HERO ── */
+        .hero {
+            position: relative; z-index: 1;
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center; padding: 60px 24px 90px;
+            background:
+                radial-gradient(ellipse 80% 60% at 50% 0%, rgba(75,191,218,0.22) 0%, transparent 70%),
+                linear-gradient(180deg, var(--ice) 0%, var(--foam) 100%);
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='rgba(75,191,218,0.18)'/%3E%3C/svg%3E");
+            background-size: 60px 60px; pointer-events: none;
+        }
+
+        .badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--white);
+            border: 1.5px solid rgba(75,191,218,0.4);
+            border-radius: 100px; padding: 8px 18px;
+            font-size: 0.78rem; font-weight: 500;
+            letter-spacing: 0.08em; text-transform: uppercase;
+            color: var(--deep); margin-bottom: 28px;
+            animation: fadeDown 0.8s ease both;
+            box-shadow: 0 4px 16px rgba(75,191,218,0.15);
+        }
+        .badge-dot {
+            width: 7px; height: 7px;
+            background: var(--aqua); border-radius: 50%;
+            animation: pulse 2s ease infinite;
+        }
+        @keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.5);opacity:0.6} }
+
+        .hero-logo {
+            width: 120px; height: 120px;
+            margin: 0 auto 24px;
+            animation: fadeDown 0.8s 0.1s ease both;
+            filter: drop-shadow(0 8px 24px rgba(75,191,218,0.4));
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 7vw, 5.5rem);
+            font-weight: 900; line-height: 1.05;
+            color: var(--navy); margin-bottom: 16px;
+            animation: fadeDown 0.8s 0.2s ease both;
+        }
+        .hero-sub {
+            font-size: clamp(1rem, 2.5vw, 1.25rem); font-weight: 300;
+            color: #4a7080; max-width: 480px;
+            margin: 0 auto 48px; line-height: 1.65;
+            animation: fadeDown 0.8s 0.3s ease both;
+        }
+        .hero-cta {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: linear-gradient(135deg, var(--aqua) 0%, var(--deep) 100%);
+            color: white; text-decoration: none;
+            padding: 18px 38px; border-radius: 100px;
+            font-size: 1.05rem; font-weight: 500;
+            box-shadow: 0 12px 40px rgba(75,191,218,0.4), 0 4px 12px rgba(15,126,160,0.2);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            animation: fadeDown 0.8s 0.4s ease both;
+        }
+        .hero-cta:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 20px 50px rgba(75,191,218,0.5); }
+
+        .scroll-hint {
+            position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+            display: flex; flex-direction: column; align-items: center; gap: 6px;
+            color: var(--aqua); font-size: 0.72rem;
+            letter-spacing: 0.12em; text-transform: uppercase;
+            animation: fadeDown 1s 1s ease both;
+        }
+        .scroll-arrow { animation: bounce 2s ease infinite; }
+        @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+        /* ── SECTIONS ── */
+        .section { position: relative; z-index: 1; padding: 80px 24px; }
+        .section-label {
+            text-align: center; font-size: 0.75rem; font-weight: 500;
+            letter-spacing: 0.15em; text-transform: uppercase;
+            color: var(--aqua); margin-bottom: 12px;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700; text-align: center;
+            color: var(--navy); margin-bottom: 56px;
+        }
+
+        /* ── FEATURE CARDS ── */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px; max-width: 900px; margin: 0 auto;
+        }
+        .card {
+            background: var(--white); border-radius: 20px;
+            padding: 36px 28px; text-align: center;
+            border: 1px solid rgba(75,191,218,0.18);
+            box-shadow: 0 8px 30px rgba(75,191,218,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative; overflow: hidden;
+        }
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--aqua), var(--deep));
+            transform: scaleX(0); transition: transform 0.3s ease;
+        }
+        .card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(75,191,218,0.2); }
+        .card:hover::before { transform: scaleX(1); }
+        .card-icon {
+            width: 56px; height: 56px;
+            background: linear-gradient(135deg, rgba(75,191,218,0.15), rgba(75,191,218,0.05));
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 18px; font-size: 1.8rem;
+        }
+        .card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+        .card p { font-size: 0.88rem; color: #5a7a87; line-height: 1.6; font-weight: 300; }
+
+        /* ── TESTIMONIALS ── */
+        .testimonials-section {
+            position: relative; z-index: 1;
+            padding: 80px 24px;
+            background: linear-gradient(180deg, var(--ice) 0%, var(--sky) 100%);
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px; max-width: 960px; margin: 0 auto;
+        }
+        .testimonial-card {
+            background: var(--white); border-radius: 20px;
+            padding: 32px 28px;
+            border: 1px solid rgba(75,191,218,0.2);
+            box-shadow: 0 6px 24px rgba(75,191,218,0.1);
+            position: relative;
+        }
+        .testimonial-card::before {
+            content: '"';
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem; line-height: 1;
+            color: rgba(75,191,218,0.2);
+            position: absolute; top: 12px; left: 22px;
+        }
+        .stars { color: #F5C518; font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+        .testimonial-text {
+            font-size: 0.92rem; color: #4a6070;
+            line-height: 1.7; font-weight: 300;
+            margin-bottom: 20px; font-style: italic;
+        }
+        .testimonial-author { display: flex; align-items: center; gap: 12px; }
+        .author-avatar {
+            width: 42px; height: 42px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--aqua), var(--deep));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; color: white; font-weight: 700; flex-shrink: 0;
+        }
+        .author-name { font-size: 0.92rem; font-weight: 500; color: var(--navy); }
+        .author-location { font-size: 0.78rem; color: #8aacb8; font-weight: 300; }
+
+        /* ── CONTACT SECTION ── */
+        .contact-section {
+            position: relative; z-index: 1;
+            padding: 80px 24px;
+            background: linear-gradient(135deg, var(--navy) 0%, #0d5068 100%);
+            overflow: hidden;
+        }
+        .contact-section::before {
+            content: ''; position: absolute;
+            top: -80px; right: -80px; width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(75,191,218,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .contact-section::after {
+            content: ''; position: absolute;
+            bottom: -60px; left: -60px; width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(75,191,218,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .contact-inner { position: relative; z-index: 2; max-width: 680px; margin: 0 auto; text-align: center; }
+        .contact-section .section-label { color: rgba(75,191,218,0.85); }
+        .contact-section .section-title { color: white; margin-bottom: 12px; }
+        .contact-desc { color: rgba(255,255,255,0.55); font-size: 1rem; font-weight: 300; margin-bottom: 20px; line-height: 1.7; }
+
+        .contact-phone-row { margin-bottom: 36px; }
+        .contact-phone-row a {
+            display: inline-flex; align-items: center; gap: 10px;
+            color: var(--aqua); font-size: 1.35rem; font-weight: 500;
+            text-decoration: none; transition: color 0.2s;
+        }
+        .contact-phone-row a:hover { color: white; }
+
+        /* ── EMAIL FORM ── */
+        .email-form {
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(75,191,218,0.2);
+            border-radius: 20px; padding: 36px 32px;
+            backdrop-filter: blur(10px); text-align: left;
+        }
+        .form-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem; font-weight: 700;
+            color: white; margin-bottom: 24px; text-align: center;
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group.full { grid-column: 1 / -1; }
+        .form-group label {
+            font-size: 0.75rem; font-weight: 500;
+            letter-spacing: 0.1em; text-transform: uppercase;
+            color: rgba(255,255,255,0.5);
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(75,191,218,0.25);
+            border-radius: 10px; padding: 13px 16px;
+            color: white; font-size: 0.95rem;
+            font-family: 'DM Sans', sans-serif; font-weight: 300;
+            outline: none; transition: border-color 0.2s, background 0.2s; width: 100%;
+        }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+        .form-group select option { background: var(--navy); color: white; }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus { border-color: var(--aqua); background: rgba(75,191,218,0.1); }
+        .form-group textarea { resize: vertical; min-height: 110px; }
+        .form-submit {
+            width: 100%; margin-top: 8px;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            background: linear-gradient(135deg, var(--aqua), var(--deep));
+            color: white; border: none; border-radius: 100px;
+            padding: 16px 32px; font-size: 1rem; font-weight: 500;
+            font-family: 'DM Sans', sans-serif; cursor: pointer;
+            box-shadow: 0 10px 30px rgba(75,191,218,0.3);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .form-submit:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(75,191,218,0.45); }
+
+        .form-success {
+            display: none; text-align: center; padding: 32px;
+        }
+        .form-success .check { font-size: 3rem; display: block; margin-bottom: 14px; }
+
+        /* ── WAVE ── */
+        .wave-divider { position: relative; z-index: 1; line-height: 0; }
+        .wave-divider svg { display: block; width: 100%; }
+
+        /* ── FOOTER ── */
+        footer {
+            position: relative; z-index: 1;
+            text-align: center; padding: 28px 20px;
+            background: var(--navy);
+            border-top: 1px solid rgba(75,191,218,0.15);
+        }
+        footer p { font-size: 0.82rem; color: rgba(255,255,255,0.3); font-weight: 300; }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 560px) {
+            .form-row { grid-template-columns: 1fr; }
+            .cards { grid-template-columns: 1fr 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .email-form { padding: 24px 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bubbles-bg">
+    <div class="bubble"></div><div class="bubble"></div>
+    <div class="bubble"></div><div class="bubble"></div>
+    <div class="bubble"></div><div class="bubble"></div>
+    <div class="bubble"></div><div class="bubble"></div>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+    <div class="badge">
+        <span class="badge-dot"></span>
+        Servicio profesional disponible
+    </div>
+
+    <!-- Multi-service logo: house + scissors + broom + soap -->
+    <svg class="hero-logo" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="bgGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4BBFDA"/>
+                <stop offset="100%" stop-color="#0B3D52"/>
+            </linearGradient>
+        </defs>
+        <!-- Outer circle -->
+        <circle cx="60" cy="60" r="56" fill="url(#bgGrad)"/>
+        <circle cx="60" cy="60" r="56" fill="white" opacity="0.06"/>
+
+        <!-- HOUSE (top center) -->
+        <!-- roof -->
+        <polygon points="60,14 38,32 82,32" fill="white" opacity="0.95"/>
+        <!-- body -->
+        <rect x="41" y="32" width="38" height="26" rx="2" fill="white" opacity="0.80"/>
+        <!-- door -->
+        <rect x="52" y="44" width="14" height="14" rx="2" fill="url(#bgGrad)" opacity="0.6"/>
+        <!-- windows -->
+        <rect x="44" y="35" width="9" height="9" rx="1.5" fill="url(#bgGrad)" opacity="0.45"/>
+        <rect x="67" y="35" width="9" height="9" rx="1.5" fill="url(#bgGrad)" opacity="0.45"/>
+
+        <!-- SCISSORS (bottom-left) -->
+        <!-- upper blade -->
+        <path d="M22,78 Q28,68 38,72" stroke="white" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.9"/>
+        <!-- lower blade -->
+        <path d="M22,90 Q28,100 38,96" stroke="white" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.9"/>
+        <!-- pivot -->
+        <circle cx="40" cy="84" r="3.5" fill="white" opacity="0.9"/>
+        <!-- handle loops -->
+        <circle cx="19" cy="76" r="5" stroke="white" stroke-width="2.5" fill="none" opacity="0.8"/>
+        <circle cx="19" cy="92" r="5" stroke="white" stroke-width="2.5" fill="none" opacity="0.8"/>
+
+        <!-- SOAP (bottom-center) -->
+        <rect x="48" y="78" width="24" height="16" rx="5" fill="white" opacity="0.9"/>
+        <!-- foam top -->
+        <path d="M50,78 Q54,72 60,75 Q66,72 70,78" stroke="white" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.6"/>
+        <!-- soap bubbles -->
+        <circle cx="54" cy="84" r="2.5" fill="url(#bgGrad)" opacity="0.45"/>
+        <circle cx="60" cy="87" r="3" fill="url(#bgGrad)" opacity="0.4"/>
+        <circle cx="67" cy="83" r="2" fill="url(#bgGrad)" opacity="0.45"/>
+
+        <!-- BROOM (bottom-right) -->
+        <!-- handle -->
+        <line x1="99" y1="65" x2="84" y2="95" stroke="white" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+        <!-- bristle base -->
+        <path d="M74,92 Q79,100 84,94 Q89,102 94,92 Q91,107 84,108 Q77,107 74,92Z" fill="white" opacity="0.85"/>
+        <!-- bristle lines -->
+        <line x1="79" y1="93" x2="81" y2="107" stroke="url(#bgGrad)" stroke-width="1.2" opacity="0.5"/>
+        <line x1="84" y1="92" x2="84" y2="108" stroke="url(#bgGrad)" stroke-width="1.2" opacity="0.5"/>
+        <line x1="89" y1="93" x2="87" y2="107" stroke="url(#bgGrad)" stroke-width="1.2" opacity="0.5"/>
+    </svg>
+
+    <h1>KDP Plumbing LLC</h1>
+    <p class="hero-sub">Expertos en <strong>Servicio de limpieza</strong> en <strong>Kansas City</strong> — resultados impecables, cada vez.</p>
+
+    <a class="hero-cta" href="tel:(913) 710-1975">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.02 1.18 2 2 0 012 .02h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+        </svg>
+        Llamar ahora
+    </a>
+
+    <div class="scroll-hint">
+        <span>Ver más</span>
+        <svg class="scroll-arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path d="M19 9l-7 7-7-7"/>
+        </svg>
+    </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-divider">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,30 C360,70 1080,-10 1440,30 L1440,60 L0,60 Z" fill="#F4FDFF"/>
+    </svg>
+</div>
+
+<!-- ══ FEATURES ══ -->
+<section class="section">
+    <p class="section-label">Por qué elegirnos</p>
+    <h2 class="section-title">Servicio que se nota</h2>
+    <div class="cards">
+        <div class="card">
+            <div class="card-icon">✨</div>
+            <h3>Resultados impecables</h3>
+            <p>Cada detalle atendido con meticulosidad y los mejores productos del mercado.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🕐</div>
+            <h3>Puntualidad garantizada</h3>
+            <p>Respetamos su tiempo. Llegamos cuando prometemos, siempre.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🛡️</div>
+            <h3>Equipo de confianza</h3>
+            <p>Personal verificado, capacitado y comprometido con su satisfacción total.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🌿</div>
+            <h3>Eco-amigables</h3>
+            <p>Productos seguros para su familia, mascotas y el medio ambiente.</p>
+        </div>
+    </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-divider">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,20 C480,60 960,0 1440,20 L1440,60 L0,60 Z" fill="#EAF6FB"/>
+    </svg>
+</div>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section class="testimonials-section">
+    <p class="section-label">Lo que dicen nuestros clientes</p>
+    <h2 class="section-title">Opiniones reales</h2>
+    <div class="testimonials-grid">
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">Increíble servicio. Dejaron mi casa completamente impecable, mejor de lo que esperaba. Puntuales y muy amables. Ya los contraté para el mes que viene.</p>
+            <div class="testimonial-author">
+                <div class="author-avatar">MG</div>
+                <div>
+                    <p class="author-name">María González</p>
+                    <p class="author-location">Cliente frecuente · Kansas City</p>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">El mejor servicio que he recibido en años. El equipo es profesional, el ambiente es relajado y el resultado habla por sí solo. Totalmente recomendados.</p>
+            <div class="testimonial-author">
+                <div class="author-avatar">CR</div>
+                <div>
+                    <p class="author-name">Carlos Ramírez</p>
+                    <p class="author-location">Cliente nuevo · Kansas City</p>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">Contraté el servicio para mi oficina y el cambio fue notorio. Muy profesionales, discretos y eficientes. El precio es muy justo por la calidad que ofrecen.</p>
+            <div class="testimonial-author">
+                <div class="author-avatar">LP</div>
+                <div>
+                    <p class="author-name">Laura Pérez</p>
+                    <p class="author-location">Empresa local · Kansas City</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-divider">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,30 C360,-10 1080,70 1440,30 L1440,60 L0,60 Z" fill="#0B3D52"/>
+    </svg>
+</div>
+
+<!-- ══ CONTACT ══ -->
+<section class="contact-section" id="contacto">
+    <div class="contact-inner">
+        <p class="section-label">Contáctanos</p>
+        <h2 class="section-title">Solicita tu cotización hoy</h2>
+        <p class="contact-desc">¿Preguntas? ¿Quieres agendar? Llámanos directamente o déjanos tu mensaje y te respondemos a la brevedad.</p>
+
+        <div class="contact-phone-row">
+            <a href="tel:(913) 710-1975">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.02 1.18 2 2 0 012 .02h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+                </svg>
+                (913) 710-1975
+            </a>
+        </div>
+
+        <!-- Email form -->
+        <div class="email-form" id="emailForm">
+            <p class="form-title">✉️ Envíanos un mensaje</p>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="f-name">Tu nombre</label>
+                    <input type="text" id="f-name" placeholder="Juan Hernández">
+                </div>
+                <div class="form-group">
+                    <label for="f-phone">Tu teléfono</label>
+                    <input type="tel" id="f-phone" placeholder="+1 (555) 000-0000">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="f-email">Tu email</label>
+                    <input type="email" id="f-email" placeholder="tucorreo@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="f-service">Servicio de interés</label>
+                    <select id="f-service">
+                        <option value="" disabled selected>Selecciona...</option>
+                        <option value="Limpieza de hogar">Limpieza de hogar</option>
+                        <option value="Limpieza de oficina">Limpieza de oficina</option>
+                        <option value="Barbería / Estética">Barbería / Estética</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group full">
+                    <label for="f-message">Tu mensaje</label>
+                    <textarea id="f-message" placeholder="Cuéntanos qué necesitas, cuándo y cualquier detalle útil..."></textarea>
+                </div>
+            </div>
+            <button class="form-submit" onclick="handleSubmit()">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+                Enviar mensaje
+            </button>
+        </div>
+
+        <div class="form-success" id="formSuccess">
+            <span class="check">✅</span>
+            <p style="font-size:1.1rem;font-weight:500;color:white;margin-bottom:8px;">¡Mensaje enviado!</p>
+            <p style="color:rgba(255,255,255,0.6);font-weight:300;">Nos pondremos en contacto contigo muy pronto.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© KDP Plumbing LLC — Todos los derechos reservados · Página generada automáticamente</p>
+</footer>
+
+<script>
+function handleSubmit() {
+    const name    = document.getElementById('f-name').value.trim();
+    const email   = document.getElementById('f-email').value.trim();
+    const phone   = document.getElementById('f-phone').value.trim();
+    const service = document.getElementById('f-service').value;
+    const message = document.getElementById('f-message').value.trim();
+
+    if (!name || !email || !message) {
+        alert('Por favor completa tu nombre, email y mensaje.');
+        return;
+    }
+
+    const subject = encodeURIComponent('Nueva consulta desde la página web – ' + name);
+    const body = encodeURIComponent(
+        'Nombre: ' + name +
+        '\nTeléfono: ' + (phone || 'No indicado') +
+        '\nEmail: ' + email +
+        '\nServicio de interés: ' + (service || 'No especificado') +
+        '\n\nMensaje:\n' + message
+    );
+
+    window.location.href = 'mailto:{{email}}?subject=' + subject + '&body=' + body;
+
+    setTimeout(function() {
+        document.getElementById('emailForm').style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'block';
+    }, 800);
+}
+</script>
+</body>
+</html>
